@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>模理 MOLI · Minecraft 模组整理</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f6f6ee;--ink:#1c352d;--green:#195641;--muted:#62746b;--edge:#d7ded2;--mint:#dfeede;--warn:#9a461d;--warm:#fcf1d8;--white:#fffefa}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1140px,92vw);margin:auto}
+header,.line,.actions,nav,.identity,.row,.between,.switch{display:flex;align-items:center;gap:12px}
+header,.between,footer{justify-content:space-between}
+header{padding:24px 0;gap:24px;border-bottom:1px solid var(--edge)}
+.identity{gap:9px;font-size:22px;font-weight:700;letter-spacing:-.6px}
+.identity b{font-family:"Segoe UI",system-ui;font-size:25px;font-weight:850;letter-spacing:-1.2px}
+.identity span{font-size:17px}
+nav{gap:22px}
+button,input,select{font:inherit;color:inherit;border-radius:9px}
+button{border:1px solid transparent;background:none;font-weight:600;cursor:pointer;padding:10px 16px;line-height:1.5;transition:background .16s,color .16s,transform .14s ease-out}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.43;cursor:not-allowed}
+button[aria-pressed=true]{color:#144f3b;background:#dcead9}
+button.primary{background:var(--green);color:white;box-shadow:inset 0 1px #ffffff32,0 2px 4px #112a2111}
+button.ghost,input[type=search],select{background:var(--white);border:1px solid #c7d3c8}
+input[type=search],select{padding:8px 10px;max-width:100%}
+input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;flex:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d78a23;outline-offset:3px}
+.offline{font-size:13px;color:#476755;display:flex;align-items:center;gap:7px}
+.offline:before{content:"";display:inline-block;width:8px;height:8px;border-radius:10px;background:#4d9765}
+main{padding:36px 0 50px;min-height:70vh}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.4vw,41px);letter-spacing:-1.2px;line-height:1.3;margin:6px 0 13px}
+h2{font-size:20px;margin-bottom:8px;line-height:1.45}
+h3{font-size:15px;margin-bottom:4px}
+p,small,footer,.subtle{color:var(--muted)}
+small{display:block;font-size:13px}
+.kicker{font:650 12px/1.6 Consolas,monospace;letter-spacing:1.4px;color:#33745a}
+.hero{padding:48px 5%;position:relative;min-height:352px;overflow:hidden;display:flex;align-items:center;background:#e5efde;border-radius:22px;border:1px solid #d1e2c9}
+.hero .text{max-width:58%;z-index:1}
+.hero h1{font-size:clamp(32px,3.6vw,47px);margin:13px 0}
+.hero p{color:#496354;font-size:16px;max-width:480px}
+.hero svg{position:absolute;right:1%;width:43%;height:auto;pointer-events:none}
+.hero .actions{margin:28px 0 12px}
+.actions,.between{flex-wrap:wrap}
+.drop{outline:2px dashed transparent;outline-offset:-6px}
+.over{outline-color:#377b55;background:#cce9cc}
+.benefits,.slots,.cols{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.benefits{margin:30px 0 12px;gap:0}
+.benefits div{padding:10px 28px}
+.benefits div:first-child{padding-left:5px}
+.benefits div+div{border-left:1px solid var(--edge)}
+.benefits p{font-size:14px}
+.benefits b{font:600 15px Consolas,monospace;color:#8c6130;margin-right:8px}
+.slots{margin:23px 0}
+.box,.slot{min-width:0;padding:22px;background:var(--white);border-radius:15px;border:1px solid var(--edge);overflow-wrap:anywhere}
+.slot .actions{gap:6px;margin-top:19px}
+.slot .actions button{font-size:14px;padding:8px 10px}
+.slot.over{background:#dcefd4}
+.cols{grid-template-columns: minmax(0,1.8fr) minmax(280px,1fr);align-items:start;margin-top:24px}
+.cols .box+aside{position:sticky;top:16px;max-height:90vh;overflow:auto}
+.bar{padding:12px 0 14px;gap:9px;display:flex;align-items:center;flex-wrap:wrap}
+.row{padding:13px 2px;border-top:1px solid #e6e9df;font-size:14px;overflow-wrap:anywhere;cursor:pointer}
+.row strong{font-size:15px}
+.row .title{flex:1;min-width:0}
+.row:has(:checked){background:#edf5e9}
+.tag{display:inline-block;background:#edf1e8;color:#3c6251;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}
+.note{margin:15px 0;padding:13px 16px;border-radius:10px;font-size:14px;background:var(--mint)}
+.warn{color:var(--warn);background:var(--warm)}
+ul{padding-left:20px;margin:7px 0 13px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+details{margin:14px 0}
+details p{margin:10px 0;font-size:14px}
+.table{overflow:auto}
+table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--edge)}
+th{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--edge);padding:18px 0 33px;display:flex;gap:10px;font-size:12px;flex-wrap:wrap}
+#message:not(:empty){margin:0 auto 16px;padding:13px 17px;background:#fff2ce;color:#784922;border-radius:10px;overflow-wrap:anywhere}
+#message:empty{display:none}.small{padding:6px 10px;font-size:13px}.tools{margin-top:20px}
+@media(hover:hover){button:not(:disabled):hover{background:#d5e6d4;color:#123626}button.primary:not(:disabled):hover{background:#0c432d;color:white}.row:hover{background:#f5f6ee}}
+@media(max-width:900px){header{flex-wrap:wrap;gap:15px}nav{gap:5px}nav button{padding:9px 12px}.hero svg{right:0;width:39%}.hero .text{max-width:65%}.benefits div{padding:9px 15px}.slots{gap:10px}.slot{padding:16px}.cols{grid-template-columns:minmax(0,1fr)}.cols .box+aside{position:static;max-height:none;grid-row:1}}
+@media(max-width:700px){header{padding:14px 0}nav{width:100%;order:3;justify-content:space-between}nav button{font-size:14px;padding:8px}main{padding:19px 0}.hero{display:block;padding:28px 22px}.hero .text{max-width:none}.hero h1{font-size:30px}.hero p{font-size:14px}.hero svg{position:relative;width:100%;height:180px;display:block;margin-top:7px}.hero .actions{margin-top:19px}.benefits,.slots{grid-template-columns:minmax(0,1fr)}.benefits{margin:12px 0}.benefits div,.benefits div:first-child{padding:14px 2px}.benefits div+div{border-left:none;border-top:1px solid var(--edge)}.box{padding:16px}.bar input{width:100%}.actions{gap:7px}button{font-size:14px;padding:10px 12px}.offline{font-size:12px}.row .tag{display:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){transform:none}}
+</style></head><body>
+<header><div class="identity"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="#1a543d"/><path fill="#f9f8ed" d="M16 6h8v5h4v5h6v8h-6v5h-4v5h-8v-5h-4v-5H6v-8h6v-5h4Z"/><path fill="#efad40" d="M16 16h8v8h-8z"/></svg><b>MOLI</b><span>模理</span></div>
+<nav aria-label="功能"><button data-tab="0">依赖检查</button><button data-tab="1">整合包迁移</button><button data-tab="2">键位迁移</button></nav>
+<span class="offline">仅在本机处理</span></header>
+<main><div id="message" role="status"></div><div id="app"></div></main>
+<footer><span>MOLI　/　Mod Organizer &amp; Loadout Inspector</span><span>Minecraft Java 版　·　独立社区工具　·　0.1.0</span></footer>
+<script>@@SCRIPT@@</script></body></html>

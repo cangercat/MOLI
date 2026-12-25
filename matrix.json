@@ -1,0 +1,25 @@
+{
+  "projects": 2500,
+  "pass": 2484,
+  "manifests": 2948,
+  "passedManifests": 2932,
+  "mixed": 269,
+  "miss": [
+    "first-person-model",
+    "dripsounds",
+    "mouse-wheelie",
+    "enhanced-boss-bars-mod",
+    "worldweaver",
+    "create-radars",
+    "simple-copper-pipes",
+    "aaron-mod",
+    "spelunker",
+    "screencopy",
+    "cakes-cosmetics",
+    "lavafishing",
+    "projectjjk",
+    "dulkirmod-fabric",
+    "wunderreich",
+    "more-compatibility-variants-otbwg"
+  ]
+}

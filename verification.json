@@ -1,0 +1,83 @@
+{
+  "n": 2500,
+  "pass": 2489,
+  "pct": 99.56,
+  "edges": 9941,
+  "groups": {
+    "Fabric": {
+      "n": 1555,
+      "pass": 1545
+    },
+    "NeoForge": {
+      "n": 690,
+      "pass": 689
+    },
+    "Forge": {
+      "n": 255,
+      "pass": 255
+    }
+  },
+  "miss": [
+    [
+      "first-person-model",
+      "o2xi624I",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "mouse-wheelie",
+      "4IKZcoRE",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "worldweaver",
+      "C6zxn9Cm",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "simple-copper-pipes",
+      "okiBZ4EL",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "aaron-mod",
+      "CRPhv4f5",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "spelunker",
+      "Do1jWIaF",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "screencopy",
+      "S3BqK7ib",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "lavafishing",
+      "WcMLuWX7",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "projectjjk",
+      "RVo4zw8R",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "dulkirmod-fabric",
+      "UdBkNiXI",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ],
+    [
+      "wunderreich",
+      "iiYqkGmG",
+      "格式未知、损坏、超限或不支持的内嵌结构"
+    ]
+  ],
+  "excluded": {
+    "no-external-required": 218,
+    "reference-error": 20,
+    "unsupported-format": 29,
+    "server-only": 2
+  }
+}

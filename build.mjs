@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+await mkdir('dist',{recursive:true});
+const third=await Promise.all(['fflate','semver','smol-toml'].map(async lib=>lib+'\n'+await readFile('node_modules/'+lib+'/LICENSE','utf8')));
+const result=await build({entryPoints:['src/app.mjs'],platform:'browser',format:'iife',bundle:true,target:'es2022',minify:true,write:false,define:{'process.env.NODE_DEBUG':'undefined'}});
+const html=await readFile('src/index.html','utf8');
+const content=html.replace('@@SCRIPT@@',()=>result.outputFiles[0].text.replace(/<\/script/ig,'<\\/script'))+'\n<!--\n'+third.join('\n').replaceAll('--','—')+'\n-->\n';
+await writeFile('dist/MOLI.html',content);
+await writeFile('dist/THIRD-PARTY.txt',third.join('\n\n'));
+await build({entryPoints:['src/cli.mjs'],platform:'node',format:'esm',bundle:true,external:['node:*'],target:'node20',minify:false,outfile:'dist/moli.mjs'});
+console.log('MOLI.html '+Math.round(Buffer.byteLength(content)/1024)+' KiB');

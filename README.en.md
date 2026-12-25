@@ -1,0 +1,60 @@
+# MOLI · 模理
+
+[简体中文](README.md) · English · [Portable ZIP](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip) · [Test runs](https://github.com/cangercat/MOLI/actions/workflows/check.yml)
+
+**Mod Organizer & Loadout Inspector** helps Minecraft Java Edition players see what depends on a mod before disabling it, compare modpack upgrades and carry key bindings across instances.
+
+![MOLI lists the mods affected when a dependency is selected](docs/dependencies.png)
+
+## Start with a copy
+
+1. [Download MOLI.html](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.html) and open the saved file in Chrome or Edge. The same file runs on Windows and macOS, including Intel and Apple Silicon Macs. The browser tool works offline and needs neither Java nor Node.js. It reads only the files you select and never runs a mod.
+2. The interface is in Simplified Chinese. Choose **试用示例** for a demo or **选择 mods 文件夹** to select the `mods` folder of one instance. Set the loader when a file has multiple declarations.
+3. Get the [portable ZIP](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip) for the CLI, documentation and audit. [SHA-256 checksums](https://github.com/cangercat/MOLI/releases/latest/download/SHA256SUMS.txt) are available for each release.
+
+| Tab | What to do |
+| --- | --- |
+| 依赖检查 · Dependencies | Select a mod to see which dependants would lose a requirement, which libraries are still shared and which might be unused. Check optional dependencies, conflicts and version constraints separately. |
+| 整合包迁移 · Modpack upgrade | Compare the unmodified old pack, your old instance and the new pack using folders or snapshots. IDs and file hashes identify local additions and replacements. Keep a snapshot when you install a pack. Without an original baseline, MOLI cannot reconstruct your edits reliably. |
+| 键位迁移 · Key bindings | Load the old and destination `options.txt` files, deselect changes you want to skip and review conflicts. Download a new copy. Only modern mouse and keyboard entries present on both sides are merged. The other destination settings stay intact. Check legacy numeric key codes, changed IDs and per-mod settings by hand. |
+
+## Disable and restore
+
+Close Minecraft and any sync tools. Back up your worlds, configuration and mods first. Try changes in a cloned instance. Removing content mods may remove blocks, items or progress. Restoring a JAR cannot undo changes the game made to a save.
+
+For small packs choose **另存模组副本 ZIP**. Extract the ZIP to an empty folder in another instance. Selected mods end in `.jar.disabled`. The archive contains only the active JARs you supplied, with a 256 MiB combined input limit. Include every active JAR for a complete plan. Existing disabled files, configuration and worlds stay outside the archive. Respect each mod's redistribution terms.
+
+For larger packs, extract the portable ZIP and use Node.js 20 or later. The bundled CLI needs no npm install. Create a plan using **保存停用计划** or the `plan` command. Review its JSON before applying it. Keep the file for restoration.
+
+```sh
+node moli.mjs scan "/path/to/instance"
+node moli.mjs snapshot "/path/to/instance" original.json
+node moli.mjs plan "/path/to/instance" change.json "example-1.0.jar"
+node moli.mjs apply "/path/to/instance" change.json --confirm
+node moli.mjs restore "/path/to/instance" change.json --confirm
+```
+
+Plans bind the active inventory and SHA-256 hashes. Missing or unreadable files, ambiguous loaders, duplicate IDs, broken required dependencies and existing destinations can block writes. Recheck a changed instance. Restore also checks the remaining active files. MOLI uses same-directory hard links before unlinking old names, so choose a local filesystem with hard-link support. A failed batch attempts rollback. After a power loss, inspect the files and plan before making changes. To restore manually, verify the file contents and confirm that the original filename is free before removing `.disabled`.
+
+## Scope and verification
+
+MOLI reads Fabric schema 1 with common nested JARs and modern Forge and NeoForge metadata. Embedded libraries, version resolution and client/server rules have limits. Legacy Forge annotations, Quilt-only metadata, injected code and undeclared dependencies fall outside this release. Files over 256 MiB and damaged or resource-intensive archives may need review.
+
+On a fixed set of 2,500 distinct Modrinth projects declaring required external dependencies, **2,484 projects (99.36%)** matched an independent metadata reader across every supported root declaration. All 16 misses are in the [offline report](https://github.com/cangercat/MOLI/releases/latest/download/MOLI-audit.html) and [CSV](https://github.com/cangercat/MOLI/releases/latest/download/MOLI-audit.csv). This regression set informed development. The figure measures metadata agreement and says nothing about whether a world will load. [Sampling details in Chinese](VERIFICATION.md).
+
+Launcher tests exercise eight simulated layouts covering Prism Launcher, MultiMC, HMCL, PCL, Modrinth App, CurseForge, the official launcher and custom paths. Open the actual game directory from your launcher. Maintainers can call `node moli.mjs scan "<game-directory>"` for JSON or `node moli.mjs report "<game-directory>" "<new-report.html>"` for a local report. Keep `MOLI.html` beside the CLI. No launcher ships with this integration by default. [Integration notes in Chinese](LAUNCHERS.md).
+
+## Build and test
+
+```sh
+npm ci
+npm run build
+npm test
+node test/launchers.mjs
+npm run test:ui
+python3 package.py
+```
+
+Use `python package.py` on Windows if needed. Set `CHROME_PATH` to override the Chromium executable. To include two real public fixtures, run `node test/public.mjs` with GitHub CLI installed. Then set `PUBLIC_FIXTURE=1` and `AUDIT=1` and repeat the UI test after packaging. Third-party JARs are excluded from distribution.
+
+[MIT license](LICENSE). Bundled dependency notices are in `dist/THIRD-PARTY.txt`. MOLI is an independent community project and is unaffiliated with Mojang or Microsoft.
