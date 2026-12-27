@@ -4,6 +4,8 @@
 
 **Mod Organizer & Loadout Inspector** helps Minecraft Java Edition players check dependencies before disabling a mod, find releases for a new Minecraft version, compare modpacks and carry key bindings across instances.
 
+**New in v0.3.0** · Check a Prism instance against an incoming `.mrpack` and back up local settings that the update might replace or remove.
+
 **42-second demo** · [English captions](docs/media/MOLI-en.srt)
 
 What happens to AutoSlabs and Forkcart if you disable Fabric API? See how to save a plan without changing the JARs. The upgrade check at 0:26 replays Modrinth results from December 26, 2026.
@@ -24,6 +26,16 @@ https://github.com/user-attachments/assets/0fee8981-386b-4f3a-84ab-73ebe13b52a0
 | 升级检查 · Upgrade check | Check Modrinth for releases matching your target Minecraft version and loader. Export the results or enable six-hour rechecks. |
 | 整合包迁移 · Modpack upgrade | Compare the unmodified old pack, your old instance and the new pack using folders or snapshots. IDs and file hashes identify local additions and replacements. Keep a snapshot when you install a pack. Without an original baseline, MOLI cannot reconstruct your edits reliably. |
 | 键位迁移 · Key bindings | Load the old and destination `options.txt` files, deselect changes you want to skip and review conflicts. Download a new copy. Only modern mouse and keyboard entries present on both sides are merged. The other destination settings stay intact. Check legacy numeric key codes, changed IDs and per-mod settings by hand. |
+
+## Back up settings before updating a pack
+
+1. Close the game. In `MOLI.html` choose **整合包迁移 → 保护配置** (Modpack upgrade → Protect settings). Click **选择实例文件夹** and select the outer Prism Launcher instance folder containing `mrpack` and either `.minecraft` or `minecraft`. With only the game folder, MOLI can compare incoming files but cannot verify which old overrides may be removed.
+2. Click **选择 .mrpack** and choose the matching Modrinth update. You can also drop each input into its slot. Review **可能覆盖** (possible replacements), **可能移除** (possible removals) and **需要核对** (uncertain). Paths and file contents cannot tell you who changed a file.
+3. Select individual files or click **勾选风险项** for the first two groups. Choose **下载备份 ZIP**. Confirm the download before updating. `MOLI-settings.zip` contains the selected local originals at paths relative to your game folder. To restore, extract to a temporary directory and test your choices on a copy of the instance. Old settings may conflict with new releases.
+
+This offline check covers common `options*.txt` files, text settings under `config` and `defaultconfigs`, and `.txt` files in `shaderpacks`. Keep the ZIP private because settings may contain personal information. Back up worlds and the full instance separately.
+
+The limit is 4 MiB per settings file, 4,096 files and 64 MiB per backup. Check download-only entries, missing removal records and files over the comparison budget manually. Only standard ZIP-based `.mrpack` files are supported. See the [verification notes](VERIFICATION.md).
 
 ## Check a Minecraft upgrade
 

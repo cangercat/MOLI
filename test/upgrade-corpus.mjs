@@ -26,7 +26,7 @@ for(let i=0;i<positives.length;i+=50){
   const batch=positives.slice(i,i+50);
   const url=new URL('https://api.modrinth.com/v2/versions');
   url.searchParams.set('ids',JSON.stringify(batch.map(x=>x.versionId)));
-  const response=await request(url,{headers:{'User-Agent':'MOLI/0.2.0 (https://github.com/cangercat/MOLI)'},signal:AbortSignal.timeout(30000)});
+  const response=await request(url,{headers:{'User-Agent':'MOLI/0.3.0 (https://github.com/cangercat/MOLI)'},signal:AbortSignal.timeout(30000)});
   assert.equal(response.status,200);
   const records=new Map((await response.json()).map(v=>[v.id,v]));
   for(const r of batch){

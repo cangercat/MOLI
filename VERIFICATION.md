@@ -1,5 +1,23 @@
 # MOLI 验收记录
 
+## 0.3.0 整合包配置保护
+
+2026 年 12 月 27 日，在 Windows x64 上从 Modrinth 获取下列 8 个公开 `.mrpack`，逐个核对平台列出的 SHA-512。用 Python `zipfile` 读取旧版覆盖文件，在内存中重建 Prism 的游戏目录与 `mrpack` 清单。按新版通用覆盖项和优先级更高的客户端覆盖项独立对比文件内容，再逐项核对 MOLI 的结果。
+
+| 整合包 | 旧版 → 新版 | 本地设置 | 内容变化 | 移除候选 | 相同 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Fabulously Optimized | [13.6.0](https://modrinth.com/modpack/fabulously-optimized/version/glnu8pns) → [15.0.0](https://modrinth.com/modpack/fabulously-optimized/version/TB8JallB) | 47 | 18 | 3 | 26 |
+| Simply Optimized | [1.21.11-2.0](https://modrinth.com/modpack/sop/version/5XdrQ0cl) → [1.21.11-3.1.2](https://modrinth.com/modpack/sop/version/UP68ggjK) | 14 | 1 | 2 | 11 |
+| Additive | [1.21.1](https://modrinth.com/modpack/additive/version/xi3ZndVy) → [26.3](https://modrinth.com/modpack/additive/version/7XE5GM3k) | 17 | 2 | 0 | 15 |
+| Adrenaline | [1.21.1](https://modrinth.com/modpack/adrenaline/version/Qh5xnWtF) → [26.3](https://modrinth.com/modpack/adrenaline/version/MShbCeyo) | 7 | 1 | 0 | 6 |
+| 合计 | | 85 | 22 | 5 | 58 |
+
+85 项分类均与独立比较结果一致，导出的 27 项风险文件与原件逐字节相同。样本是实际发布的整合包，实例目录和清单由测试模拟。未操作真实启动器、下载关联模组、运行 Minecraft 或验证游戏内恢复效果。这组数据只覆盖上述版本的设置文件。
+
+覆盖顺序和移除判断参考 Prism Launcher 的[更新代码](https://github.com/PrismLauncher/PrismLauncher/blob/40dc36e340238f6966c5f343d2ecd05712079fbc/launcher/modplatform/modrinth/ModrinthInstanceCreationTask.cpp#L90-L144)及[清单格式](https://github.com/PrismLauncher/PrismLauncher/blob/40dc36e340238f6966c5f343d2ecd05712079fbc/launcher/modplatform/helpers/OverrideUtils.cpp)。缺少有效的旧版 `mrpack/modrinth.index.json` 时不推断移除。只将 `overrides.txt` 或 `client-overrides.txt` 中有记录且新版未提供的支持项标为移除候选。安装时才下载的设置文件单独提示核对。
+
+`npm test` 覆盖路径过滤、目录拖放、异常归档、选择范围、内容变化和按需读取。`npm run test:ui` 用离线浏览器验证缺失索引、勾选备份、重新选择、错误后清除旧结果和窄屏布局。配置保护只读取 ZIP 目录、索引和匹配项，目录上限 8 MiB、40,000 条，匹配项的压缩和解压字节合计上限 64 MiB。超过预算的项需人工核对。
+
 ## 0.2.0 升级检查
 
 2026 年 12 月 26 日，在 Windows x64 上运行 `node test/upgrade-corpus.mjs 1.21.1`。使用下方 2,500 个已记录项目的公开 SHA-512，按每个样本的首个受支持加载器分组。Modrinth 的批量文件查询返回 2,499 个与原记录一致的项目，1 个 NeoForge 样本 `damage-engine` 没有返回文件记录，按无法确认处理。

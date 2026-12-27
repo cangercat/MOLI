@@ -2,6 +2,7 @@ import {zipSync} from 'fflate';
 import {analyze,snapshot,migration,mergeKeys,digest} from './core.mjs';
 import {garden} from './art.mjs';
 import {createUpgradePanel} from './upgrade-panel.mjs';
+import {createPackPanel} from './pack-panel.mjs';
 import {selectJars,dropFiles,parseMods,importSnapshot} from './import.mjs';
 
 const $=id=>document.getElementById(id), app=$('app'),msg=t=>$('message').textContent=t;
@@ -15,10 +16,13 @@ function save(name,data){
   const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 const upgrade=createUpgradePanel({app,btn,esc,note,save,msg});
+const protection=createPackPanel({app,btn,esc,note,save,msg});
+let protecting=false;
 let tab=0,mods=[],files=[],chosen=new Set(),packs=[null,null,null],opts=[null,null],skip=new Set(),loader='',demo=false,busy=false,filter='';
 function choose(type,slot='main'){
   const f=document.createElement('input');f.type='file';
   if(type==='dir')f.webkitdirectory=true;
+  else if(type==='mrpack')f.accept='.mrpack';
   else if(type==='jar'){f.accept='.jar';f.multiple=true}
   else f.accept=type==='list'?'.json':'.txt';
   f.onchange=()=>guard(async()=>load([...f.files],slot));f.click();
@@ -31,6 +35,10 @@ async function guard(work){
 function scan(list,loader){return parseMods(list,loader,(n,t)=>msg('正在本机读取模组　'+n+' / '+t))}
 async function load(input,slot){
   if(!input.length)return;
+  if(slot==='instance'||slot==='updatepack'){
+    try{await protection.load(input,slot)}finally{draw()}
+    return;
+  }
   if(slot==='main'){
     if(upgrade.active)throw Error('请先取消当前的版本检查。');
     const next=selectJars(input);
@@ -67,7 +75,7 @@ function start(){
   </div>${garden()}</section>
   <section class="benefits">
     <div><h3><b>01</b>停用前检查</h3><p>沿着依赖关系查看连带影响。缺失、重复和未识别的条目会单独列出。</p></div>
-    <div><h3><b>02</b>找回自己加的 Mod</h3><p>对比旧整合包、自己的实例和新整合包，检查还有哪些需要迁移。</p></div>
+    <div><h3><b>02</b>整合包迁移</h3><p>找回自己加的模组，检查更新可能覆盖的设置，按需备份。</p></div>
     <div><h3><b>03</b>保留熟悉的键位</h3><p>只迁移两边都有的按键，预览新的冲突，保留目标实例的画面设置。</p></div>
   </section>`;
 }
@@ -118,7 +126,10 @@ function slots(labels,keyboard=false){
   }).join('')}</div>`;
 }
 function compare(){
-  app.innerHTML=`<div class="kicker">PACK MIGRATION</div><h1>找回自己加的模组</h1><p>旧整合包请用当初安装的原版清单。没有原始清单时，不能判断哪些文件是后来加的。</p>${slots(['旧版原包','我的旧实例','新版原包'])}${mods.length&&!demo?btn('把刚检查的目录用作我的旧实例','reuse'):''}<div id="comparison"></div>`;
+  const mode=`<div class="between pack-mode"><div class="kicker">PACK MIGRATION</div>
+    <div role="group" aria-label="迁移方式"><button data-act="packmode-mods" aria-pressed="${!protecting}">模组对照</button><button data-act="packmode-config" aria-pressed="${protecting}">保护配置</button></div></div>`;
+  if(protecting)return protection.show(mode);
+  app.innerHTML=`${mode}<h1>找回自己加的模组</h1><p>旧整合包请用当初安装的原版清单。没有原始清单时，不能判断哪些文件是后来加的。</p>${slots(['旧版原包','我的旧实例','新版原包'])}${mods.length&&!demo?btn('把刚检查的目录用作我的旧实例','reuse'):''}<div id="comparison"></div>`;
   if(packs.every(Boolean)){
     const rows=migration(...packs);
     const errors=packs.flat().filter(m=>m.error);
@@ -166,9 +177,16 @@ document.addEventListener('click',event=>{
   if(b.dataset.tab){if(tab===+b.dataset.tab)return;upgrade.stop();tab=+b.dataset.tab;msg('');draw();return}
   if(!b.dataset.act)return;
   const [action,slot]=b.dataset.act.split('-');
+  if(action==='instance')return choose('dir','instance');
+  if(action==='updatepack')return choose('mrpack','updatepack');
   if(['dir','jar','txt','list'].includes(action))return choose(action,slot);
   guard(async()=>{
     switch(action){
+      case 'packmode':protecting=slot==='config';break;
+      case 'forget':await protection.load([],slot);break;
+      case 'markrisks':return protection.mark(true);
+      case 'unmark':return protection.mark(false);
+      case 'savepack':return protection.backup();
       case 'clear':upgrade.reset();mods=[];files=[];chosen.clear();loader='';break;
       case 'exportupgrade':return upgrade.export();
       case 'demo':return sample();
@@ -186,6 +204,7 @@ document.addEventListener('click',event=>{
 });
 app.addEventListener('change',e=>{
   const el=e.target;
+  if(el.dataset.setting!==undefined)return protection.select(Number(el.dataset.setting),el.checked);
   if(el.id==='loader'&&!files.length){el.value=loader;msg('请选择实际目录后再切换加载器。');return}
   if(el.id==='loader')guard(async()=>{
     const next=el.value;try{mods=await scan(files,next);upgrade.reset();loader=next;chosen.clear();msg('');draw()}catch(e){el.value=loader;throw e}
@@ -203,7 +222,7 @@ app.addEventListener('input',e=>{if(e.target.id==='filter'){filter=e.target.valu
 for(const type of ['dragover','dragleave','drop'])document.addEventListener(type,e=>{
   e.preventDefault();const entry=e.target.closest('[data-drop]');if(!entry)return;
   entry.classList.toggle('over',type==='dragover');
-  if(type==='drop')guard(async()=>load(await dropFiles(e.dataTransfer),entry.dataset.drop));
+  if(type==='drop')guard(async()=>load(await dropFiles(e.dataTransfer,entry.dataset.drop),entry.dataset.drop));
 });
 if($('moli-local')){
   const info=JSON.parse($('moli-local').textContent);

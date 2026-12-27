@@ -21,7 +21,7 @@ async function query(hashes,filter,request,signal){
   signal?.addEventListener('abort',cancel,{once:true});
   try{
     const headers={'Content-Type':'application/json'};
-    if(typeof window==='undefined')headers['User-Agent']='MOLI/0.2.0 (https://github.com/cangercat/MOLI)';
+    if(typeof window==='undefined')headers['User-Agent']='MOLI/0.3.0 (https://github.com/cangercat/MOLI)';
     const response=await request(endpoint+(filter?'/update':''),{
       method:'POST',headers,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,
       body:JSON.stringify({algorithm:'sha512',hashes,...filter})

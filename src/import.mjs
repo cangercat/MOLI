@@ -18,19 +18,29 @@ export function selectJars(files){
   if(new Set(list.map(f=>f.name.toLowerCase())).size!==list.length)throw Error('文件名重复，请确认仅选择了一个实例。');
   return list.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
 }
-export async function dropFiles(transfer){
+export async function dropFiles(transfer,slot){
   const root=[...transfer.items].map(t=>t.webkitGetAsEntry?.()).filter(Boolean);
   if(!root.length)return [...transfer.files];
+  const config=slot==='instance';
+  if(config&&(root.length!==1||!root[0].isDirectory))throw Error('请选择一个实例文件夹。');
+  if(slot==='updatepack'&&(root.length!==1||!root[0].isFile))throw Error('请拖入一个 .mrpack 文件。');
   const files=[];
   async function walk(item,path='',depth=0){
     if(item.isFile){
       const f=await new Promise((res,rej)=>item.file(res,rej));f.relative=path+f.name;files.push(f);
-    }else if(item.isDirectory&&depth<=2){
+    }else if(item.isDirectory&&(config||depth<=2)){
+      if(config&&depth>24)throw Error('配置目录嵌套过深，请检查实例。');
       const reader=item.createReader();
       for(;;){
         const batch=await new Promise((res,rej)=>reader.readEntries(res,rej));
         if(!batch.length)break;
-        for(const e of batch)if(e.isFile||e.name.toLowerCase()==='mods')await walk(e,path+item.name+'/',depth+1);
+        for(const e of batch){
+          const next=path+item.name+'/',rel=(next+e.name).split('/').slice(1).join('/');
+          if(config){
+            if(!/^(?:\.?minecraft|mrpack|mrpack\/(?:modrinth\.index\.json|(?:client-)?overrides\.txt)|(?:\.?minecraft\/)?(?:(?:defaultconfigs|config|shaderpacks)(?:\/.*)?|options(?:of|shaders)?\.txt))$/i.test(rel))continue;
+          }else if(!e.isFile&&e.name.toLowerCase()!=='mods')continue;
+          await walk(e,next,depth+1);
+        }
       }
     }
   }

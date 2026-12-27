@@ -90,10 +90,22 @@ footer{border-top:1px solid var(--edge);padding:18px 0 33px;display:flex;gap:10p
 .uprow:first-of-type{margin-top:12px}.upgrade ::selection{background:#edd89c;color:var(--ink)}.upgrade input{caret-color:var(--green)}
 @media(max-width:760px){nav{gap:5px;flex-wrap:wrap}nav button{padding:8px 6px}.target{gap:10px}.target label{flex:1;min-width:112px}.target label>*{width:100%!important}.target button{width:100%}.uprow{grid-template-columns:1fr 1fr;gap:4px 14px}.uprow strong{grid-column:1/-1}.uprow a{grid-column:2/3}.upgrade .source{margin:12px 0}}
 @media(max-width:365px){nav{display:grid;grid-template-columns:1fr 1fr}}
+.pack-mode [role=group]{display:flex;background:var(--white);border:1px solid var(--edge);padding:3px;border-radius:12px}
+.pack-mode button{font-size:14px;padding:7px 16px}
+.pack-slots{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.pack-slots .loaded{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:10px}
+.pack-slots .loaded .kicker{display:none}.pack-slots .loaded .actions{grid-column:2;grid-row:1/3;margin:0;align-content:center}
+.pack-slots .loaded h2{font-size:16px;margin:0}
+.pack-tools{position:sticky;top:0;z-index:1;padding:10px 0;margin-top:-10px;background:var(--white);border-bottom:1px solid var(--edge)}
+@media(max-height:480px){.pack-tools{position:static}}
+.pack-report h2{margin:0}.pack-report p{margin:10px 0 2px}.pack-report small,.pack-help p{color:#52665b}
+.pack-report summary,.pack-help summary{padding:6px 0}.pack-report details{margin:12px 0 0}
+.pack-protect summary:focus-visible{outline:3px solid #c97b1b;outline-offset:3px}
+@media(max-width:520px){.pack-mode .kicker{display:none}.pack-mode [role=group]{width:100%;margin-bottom:11px}.pack-mode button{flex:1}.pack-report [data-act=savepack]{width:100%}.pack-report .actions{width:100%}}
 </style></head><body>
 <header><div class="identity"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="#1a543d"/><path fill="#f9f8ed" d="M16 6h8v5h4v5h6v8h-6v5h-4v5h-8v-5h-4v-5H6v-8h6v-5h4Z"/><path fill="#efad40" d="M16 16h8v8h-8z"/></svg><b>MOLI</b><span>模理</span></div>
 <nav aria-label="功能"><button data-tab="0">依赖检查</button><button data-tab="3">升级检查</button><button data-tab="1">整合包迁移</button><button data-tab="2">键位迁移</button></nav>
 <span class="offline">仅在本机处理</span></header>
 <main><div id="message" role="status"></div><div id="app"></div></main>
-<footer><span>MOLI　/　Mod Organizer &amp; Loadout Inspector</span><span>Minecraft Java 版　·　独立社区工具　·　0.2.0</span></footer>
+<footer><span>MOLI　/　Mod Organizer &amp; Loadout Inspector</span><span>Minecraft Java 版　·　独立社区工具　·　0.3.0</span></footer>
 <script>@@SCRIPT@@</script></body></html>
