@@ -1,6 +1,7 @@
 import {zipSync} from 'fflate';
 import {analyze,snapshot,migration,mergeKeys,digest} from './core.mjs';
 import {garden} from './art.mjs';
+import {createUpgradePanel} from './upgrade-panel.mjs';
 import {selectJars,dropFiles,parseMods,importSnapshot} from './import.mjs';
 
 const $=id=>document.getElementById(id), app=$('app'),msg=t=>$('message').textContent=t;
@@ -13,6 +14,7 @@ function save(name,data){
   const url=URL.createObjectURL(data instanceof Blob?data:new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:'application/octet-stream'}));
   const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
+const upgrade=createUpgradePanel({app,btn,esc,note,save,msg});
 let tab=0,mods=[],files=[],chosen=new Set(),packs=[null,null,null],opts=[null,null],skip=new Set(),loader='',demo=false,busy=false,filter='';
 function choose(type,slot='main'){
   const f=document.createElement('input');f.type='file';
@@ -30,8 +32,10 @@ function scan(list,loader){return parseMods(list,loader,(n,t)=>msg('正在本机
 async function load(input,slot){
   if(!input.length)return;
   if(slot==='main'){
+    if(upgrade.active)throw Error('请先取消当前的版本检查。');
     const next=selectJars(input);
     const items=await scan(next,loader);
+    upgrade.reset();
     mods=items;files=next;demo=false;filter='';chosen.clear();
   }else if(tab===1){
     let result;
@@ -139,7 +143,8 @@ function renderKeys(){
 }
 function draw(){
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(+b.dataset.tab===tab));
-  if(tab===0)mods.length?analyzePage():start();else if(tab===1)compare();else keys();
+  document.querySelector('.offline').textContent=tab===3?'按需联网':'仅在本机处理';
+  if(tab===0)mods.length?analyzePage():start();else if(tab===1)compare();else if(tab===3)upgrade.show(mods,files,loader);else keys();
 }
 async function exportSelection(type){
   if(demo||!analyze(mods,[...chosen]).canDisable)throw Error('待核对状态不能导出。');
@@ -158,12 +163,14 @@ async function exportSelection(type){
 }
 document.addEventListener('click',event=>{
   const b=event.target.closest('button');if(!b||busy)return;
-  if(b.dataset.tab){tab=+b.dataset.tab;msg('');draw();return}
+  if(b.dataset.tab){if(tab===+b.dataset.tab)return;upgrade.stop();tab=+b.dataset.tab;msg('');draw();return}
+  if(!b.dataset.act)return;
   const [action,slot]=b.dataset.act.split('-');
   if(['dir','jar','txt','list'].includes(action))return choose(action,slot);
   guard(async()=>{
     switch(action){
-      case 'clear':mods=[];files=[];chosen.clear();loader='';break;
+      case 'clear':upgrade.reset();mods=[];files=[];chosen.clear();loader='';break;
+      case 'exportupgrade':return upgrade.export();
       case 'demo':return sample();
       case 'none':chosen.clear();break;
       case 'cascade':for(const a of analyze(mods,[...chosen]).affected)chosen.add(a.file);break;
@@ -181,7 +188,7 @@ app.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='loader'&&!files.length){el.value=loader;msg('请选择实际目录后再切换加载器。');return}
   if(el.id==='loader')guard(async()=>{
-    const next=el.value;try{mods=await scan(files,next);loader=next;chosen.clear();msg('');draw()}catch(e){el.value=loader;throw e}
+    const next=el.value;try{mods=await scan(files,next);upgrade.reset();loader=next;chosen.clear();msg('');draw()}catch(e){el.value=loader;throw e}
   });
   if(el.dataset.index!==undefined){
     const m=mods[+el.dataset.index];if(el.checked)chosen.add(m.file);else chosen.delete(m.file);report();

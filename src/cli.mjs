@@ -3,6 +3,7 @@ import {readFile,writeFile,readdir,lstat,link,unlink,open} from 'node:fs/promise
 import {resolve,join,basename,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readMod,analyze,digest,snapshot,unknown,maxJar} from './core.mjs';
+import {checkUpgrade,hashForUpgrade,parseTarget} from './upgrade.mjs';
 
 const check=(ok,message)=>{if(!ok)throw Error(message)};
 async function stat(path){
@@ -14,13 +15,13 @@ export async function locate(root){
   for(const p of new Set([path,dir]))check((await stat(p))?.isDirectory(),'请传入实例目录或实际的 mods 目录，不支持链接');
   return dir;
 }
-export async function scan(root,loader=''){
+export async function scan(root,loader='',withUpgrade=false){
   const dir=await locate(root),mods=[];
   for(const file of (await readdir(dir)).filter(n=>/\.jar$/i.test(n)).sort()){
     const p=join(dir,file),st=await lstat(p);
     if(!st.isFile()||st.size>maxJar){mods.push(unknown(file,'链接或超限文件'));continue}
     const data=await readFile(p);
-    mods.push({...readMod(file,data,loader),hash:await digest(data)});
+    mods.push({...readMod(file,data,loader),hash:await digest(data),...(withUpgrade?{sha512:await hashForUpgrade(data)}:{})});
   }
   return mods;
 }
@@ -77,6 +78,11 @@ export async function change(root,p,restore=false){
 }
 async function main([command,root,...args]){
   if(command==='prism'){command='scan';root=process.env.INST_MC_DIR;check(root,'缺少 INST_MC_DIR')}
+  if(command==='upgrade'){
+    check(root&&args.length===2,'moli upgrade <实例或 mods 目录> <目标游戏版本> <fabric|forge|neoforge>');
+    const target=parseTarget(args[0],args[1]);
+    return checkUpgrade(await scan(root,'',true),target);
+  }
   if(!root||!['scan','report','snapshot','plan','apply','restore'].includes(command))throw Error('moli scan <实例或 mods 目录> [文件.jar ...] | report <目录> <报告.html> | snapshot <目录> <清单.json> | plan <目录> <计划.json> <文件.jar...> | apply/restore <目录> <计划.json> --confirm | prism');
   if(command==='apply'||command==='restore'){
     check(args.length===2&&args[1]==='--confirm','请先关闭游戏、备份实例并确认计划，需 --confirm');

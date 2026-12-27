@@ -8,7 +8,8 @@ dist = Path('dist')
 runpy.run_path('test/report.py', run_name='__main__')
 files = ['MOLI.html', 'moli.mjs', 'THIRD-PARTY.txt', 'MOLI-audit.html', 'MOLI-audit.csv']
 docs = ['LICENSE', 'README.md', 'README.en.md', 'LAUNCHERS.md', 'VERIFICATION.md',
-        'docs/overview.png', 'docs/dependencies.png']
+        'docs/overview.png', 'docs/dependencies.png',
+        'docs/media/MOLI-zh.srt', 'docs/media/MOLI-en.srt']
 evidence = ['cases.jsonl', 'excluded.jsonl', 'matrix.jsonl', 'matrix.json', 'verification.json']
 bundle = dist / 'MOLI.zip'
 with zipfile.ZipFile(bundle, 'w') as archive:

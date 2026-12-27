@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.modrinth.com/v2/version_files https://api.modrinth.com/v2/version_files/update; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>模理 MOLI · Minecraft 模组整理</title>
 <style>
 *{box-sizing:border-box} :root{--paper:#f6f6ee;--ink:#1c352d;--green:#195641;--muted:#62746b;--edge:#d7ded2;--mint:#dfeede;--warn:#9a461d;--warm:#fcf1d8;--white:#fffefa}
@@ -79,10 +79,21 @@ footer{border-top:1px solid var(--edge);padding:18px 0 33px;display:flex;gap:10p
 @media(max-width:900px){header{flex-wrap:wrap;gap:15px}nav{gap:5px}nav button{padding:9px 12px}.hero svg{right:0;width:39%}.hero .text{max-width:65%}.benefits div{padding:9px 15px}.slots{gap:10px}.slot{padding:16px}.cols{grid-template-columns:minmax(0,1fr)}.cols .box+aside{position:static;max-height:none;grid-row:1}}
 @media(max-width:700px){header{padding:14px 0}nav{width:100%;order:3;justify-content:space-between}nav button{font-size:14px;padding:8px}main{padding:19px 0}.hero{display:block;padding:28px 22px}.hero .text{max-width:none}.hero h1{font-size:30px}.hero p{font-size:14px}.hero svg{position:relative;width:100%;height:180px;display:block;margin-top:7px}.hero .actions{margin-top:19px}.benefits,.slots{grid-template-columns:minmax(0,1fr)}.benefits{margin:12px 0}.benefits div,.benefits div:first-child{padding:14px 2px}.benefits div+div{border-left:none;border-top:1px solid var(--edge)}.box{padding:16px}.bar input{width:100%}.actions{gap:7px}button{font-size:14px;padding:10px 12px}.offline{font-size:12px}.row .tag{display:none}}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){transform:none}}
+.upgrade .source{margin:22px 0 0;gap:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.upgrade .source h2{margin:0}.upgrade input[type=text]{border:1px solid #bacaba;background:var(--white);padding:8px 12px;width:165px;max-width:100%}
+.target{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:21px 0 10px}.target label{font-size:14px;font-weight:600}
+.target label>*{display:block;margin-top:5px;width:155px;font-size:15px;font-weight:400}
+.target button{padding-block:10px}.upgrade small,.upgrade p{color:#53675c}.upgrade .watch{display:flex;gap:8px;align-items:center;margin:16px 0;font-size:14px;cursor:pointer}
+.upgrade a{color:var(--green);text-underline-offset:3px}.upgrade a:focus-visible,.upgrade summary:focus-visible{outline:3px solid #c97b1b;outline-offset:3px}
+.upgrade .findings{margin-top:25px}.upgrade details{border-top:1px solid var(--edge);padding:13px 0 0}
+.uprow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 80px;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #e2e8dc;font-size:14px}
+.uprow:first-of-type{margin-top:12px}.upgrade ::selection{background:#edd89c;color:var(--ink)}.upgrade input{caret-color:var(--green)}
+@media(max-width:760px){nav{gap:5px;flex-wrap:wrap}nav button{padding:8px 6px}.target{gap:10px}.target label{flex:1;min-width:112px}.target label>*{width:100%!important}.target button{width:100%}.uprow{grid-template-columns:1fr 1fr;gap:4px 14px}.uprow strong{grid-column:1/-1}.uprow a{grid-column:2/3}.upgrade .source{margin:12px 0}}
+@media(max-width:365px){nav{display:grid;grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="identity"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="#1a543d"/><path fill="#f9f8ed" d="M16 6h8v5h4v5h6v8h-6v5h-4v5h-8v-5h-4v-5H6v-8h6v-5h4Z"/><path fill="#efad40" d="M16 16h8v8h-8z"/></svg><b>MOLI</b><span>模理</span></div>
-<nav aria-label="功能"><button data-tab="0">依赖检查</button><button data-tab="1">整合包迁移</button><button data-tab="2">键位迁移</button></nav>
+<nav aria-label="功能"><button data-tab="0">依赖检查</button><button data-tab="3">升级检查</button><button data-tab="1">整合包迁移</button><button data-tab="2">键位迁移</button></nav>
 <span class="offline">仅在本机处理</span></header>
 <main><div id="message" role="status"></div><div id="app"></div></main>
-<footer><span>MOLI　/　Mod Organizer &amp; Loadout Inspector</span><span>Minecraft Java 版　·　独立社区工具　·　0.1.0</span></footer>
+<footer><span>MOLI　/　Mod Organizer &amp; Loadout Inspector</span><span>Minecraft Java 版　·　独立社区工具　·　0.2.0</span></footer>
 <script>@@SCRIPT@@</script></body></html>

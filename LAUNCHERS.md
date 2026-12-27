@@ -12,6 +12,12 @@
 | [Modrinth App](https://github.com/modrinth/code) 和 [CurseForge](https://support.curseforge.com/) | 先使用已安装的实例文件夹。分发包里的清单不能替代真实本地 JAR。建议把检查入口放在实例管理页。 |
 | 官方启动器及其他自定义目录 | 使用对应配置的游戏目录或直接选 mods。只在 Java 版模组实例中使用。 |
 
+## 可选的升级检查
+
+用户发起版本检查时执行 `node moli.mjs upgrade "<game-directory>" 1.21.1 fabric`。目标加载器可选 `fabric`、`forge`、`neoforge`。只向 Modrinth 查询指纹和目标条件。不要在静默启动时发送清单。
+
+标准输出的 `format` 为 `moli-upgrade/1`。`items` 保留每个文件及其 `status`，分别为 `current` 当前正式版已标注支持、`available` 查到目标正式版、`waiting` 暂无目标正式版、`unknown` 无法确认。`errors` 会报告请求异常。`allListed` 仅表示该批文件均有正式版声明，不等于可直接启动。不要根据它自动更新实例。
+
 ## 给维护者的最小改动
 
 用户点击实例菜单，调用下面任一入口。`node` 和工具路径从本地可信设置获得，每个参数独立传递。不拼接 shell。给每次交互报告分配一个新的本地文件名。启动器只需打开浏览器预览，不必嵌入新的依赖解析器。

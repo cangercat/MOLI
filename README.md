@@ -1,14 +1,14 @@
 # 模理 MOLI
 
-简体中文 · [English](README.en.md) · [下载便携包](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip) · [测试状态](https://github.com/cangercat/MOLI/actions/workflows/check.yml)
+简体中文 · [English](README.en.md) · [下载单文件网页](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.html) · [下载便携包](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip) · [测试状态](https://github.com/cangercat/MOLI/actions/workflows/check.yml)
 
-**Mod Organizer & Loadout Inspector**　·　Minecraft Java 版的离线模组整理和迁移工具
+**Mod Organizer & Loadout Inspector**　·　Minecraft Java 版模组整理、迁移与升级检查
 
 “模”指模组，“理”指整理清单、理清依赖。MOLI 读作茉莉。
 
 **42 秒演示** · [中文字幕](docs/media/MOLI-zh.srt)
 
-停用 Fabric API，哪些模组会受影响？用三个真实模组看看如何预览并保存停用计划。0:26 起预览升级检查，画面回放的是 2026 年 12 月 26 日的 Modrinth 查询结果。
+停用 Fabric API，哪些模组会受影响？用三个真实模组看看如何预览并保存停用计划。0:26 起演示升级检查，画面回放的是 2026 年 12 月 26 日的 Modrinth 查询结果。
 
 https://github.com/user-attachments/assets/32155db6-16e6-4a37-954f-aef724a24551
 
@@ -16,11 +16,12 @@ https://github.com/user-attachments/assets/32155db6-16e6-4a37-954f-aef724a24551
 
 ## 直接使用
 
-在 Windows 或 macOS 上[下载单文件网页](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.html)，用 Chrome 或 Edge 打开后点「试用示例」。Intel、AMD 和 Apple Silicon 用同一份文件。网页无需安装 Java 或 Node.js，只在本机读取你选择的文件，不执行模组、不上传数据。建议选择单个实例的 `mods` 文件夹，避免把启动器自己的库算进来。
+在 Windows 或 macOS 上[下载 MOLI.html](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.html)，用 Chrome 或 Edge 打开后点「试用示例」。Intel、AMD 和 Apple Silicon 用同一份文件。网页无需安装 Java 或 Node.js，只在本机读取你选择的文件，不执行模组。除可选的升级检查外，所有功能均可离线使用。建议选择单个实例的 `mods` 文件夹，避免把启动器自己的库算进来。
 
 需要命令行、启动器接入或验收记录时，下载[完整便携包](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip)并解压。[SHA-256 校验值](https://github.com/cangercat/MOLI/releases/latest/download/SHA256SUMS.txt)随每版发布。
 
 - **依赖检查**　选择想停用的模组。右侧列出失去前置的模组、仍被共用和可能闲置的前置。如果一个文件有多套加载器声明，使用上方菜单选择当前实例的加载器。可选前置、软冲突和版本条件需要自行核对。
+- **升级检查**　按目标 Minecraft 版本和加载器查询 Modrinth，看看哪些模组已有正式版，哪些还要等。可导出结果，也可开启每 6 小时复查。
 - **整合包迁移**　用升级前未修改的旧整合包、自己的旧实例、新整合包做三份对照。三栏都能使用文件夹或 MOLI 快照。首次安装后可先导出一份原始清单。按 ID 和文件哈希区分新增与替换，只提供迁移建议。若只剩自己改过的实例，无法准确还原哪些是后来装的。
 - **键位迁移**　分别选旧实例和目标实例的 `options.txt`。取消不想覆盖的修改，解决潜在冲突后下载新副本。仅合并双方已有的现代键鼠条目，保留目标文件中的其他配置。旧数字键码、另存配置的模组及新旧不同 ID 需单独确认。
 
@@ -44,6 +45,18 @@ node moli.mjs restore "/path/to/instance" change.json --confirm
 - `apply` 仅在指定实例的 `mods` 目录内操作。使用同目录硬链接和移除旧文件名来避免覆盖现有文件。请使用支持硬链接的本地文件系统。批量操作出错会尝试恢复之前的名称，异常断电不保证整批回滚。中断后先核对目录和计划，不要直接删除文件。
 - `restore` 使用原计划恢复名称。保留该计划。手工恢复时，先核对文件内容和原名目标不存在，再把对应文件的 `.disabled` 后缀去掉。
 - 未实现加载器全过程。仅识别清单声明，支持 Fabric schema 1 及其常用内嵌 JAR、现代 Forge 和 NeoForge 元数据。内嵌库、版本范围和客户端与服务端规则的处理不完整。Forge 旧注解、Quilt 专用格式、运行时注入及未声明依赖不在本版保证内。单 JAR 超过 256 MiB、严重损坏或解析超限时会提示核对。
+
+## 什么时候可以升级 Minecraft？
+
+点「升级检查」，选择当前实例的 `mods` 文件夹。刚做完依赖检查时可直接沿用已选文件。输入目标正式版本号，例如 `1.21.1`，选 Fabric、Forge 或 NeoForge，再点「联网检查」。先看暂未查到正式版和无法确认的条目。已识别的项目可点「查看版本」打开 Modrinth 页面。点「导出检查结果」可保存 JSON 报告。
+
+只有升级检查需要联网。为匹配文件，MOLI 将 SHA-512 指纹、目标游戏版本、加载器和筛选参数发给 Modrinth。指纹能识别模组，不发送文件内容、文件名或路径。原有依赖、迁移和键位功能仍可离线使用。
+
+- 正式版已齐表示各个文件分别有对应的平台声明。请复制实例再试，目标版本可能引入新依赖。
+- 未收录、网络错误和平台响应不一致均列为无法确认。未查到正式版的项目可能仅在其他平台发布。
+- 可勾选每 6 小时复查。页面保持打开时根据本次选择的清单复查，齐全时更新页签标题并在获准时通知。浏览器休眠可能延迟，离开此页或关闭网页即停止。目录增删文件时请重新选择。
+
+命令行使用 `node moli.mjs upgrade "/path/to/instance" 1.21.1 fabric`，标准输出为 `moli-upgrade/1` JSON。只读查询，不下载或替换 JAR。详见[启动器接入指南](LAUNCHERS.md)。
 
 ## 验收与集成
 

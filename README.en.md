@@ -1,12 +1,12 @@
 # MOLI · 模理
 
-[简体中文](README.md) · English · [Portable ZIP](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip) · [Test runs](https://github.com/cangercat/MOLI/actions/workflows/check.yml)
+[简体中文](README.md) · English · [Download MOLI.html](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.html) · [Portable ZIP](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip) · [Test runs](https://github.com/cangercat/MOLI/actions/workflows/check.yml)
 
-**Mod Organizer & Loadout Inspector** helps Minecraft Java Edition players see what depends on a mod before disabling it, compare modpack upgrades and carry key bindings across instances.
+**Mod Organizer & Loadout Inspector** helps Minecraft Java Edition players check dependencies before disabling a mod, find releases for a new Minecraft version, compare modpacks and carry key bindings across instances.
 
 **42-second demo** · [English captions](docs/media/MOLI-en.srt)
 
-What happens to AutoSlabs and Forkcart if you disable Fabric API? See how to save a plan without changing the JARs. The upgrade preview at 0:26 replays Modrinth results from December 26, 2026.
+What happens to AutoSlabs and Forkcart if you disable Fabric API? See how to save a plan without changing the JARs. The upgrade check at 0:26 replays Modrinth results from December 26, 2026.
 
 https://github.com/user-attachments/assets/0fee8981-386b-4f3a-84ab-73ebe13b52a0
 
@@ -14,15 +14,26 @@ https://github.com/user-attachments/assets/0fee8981-386b-4f3a-84ab-73ebe13b52a0
 
 ## Start with a copy
 
-1. [Download MOLI.html](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.html) and open the saved file in Chrome or Edge. The same file runs on Windows and macOS, including Intel and Apple Silicon Macs. The browser tool works offline and needs neither Java nor Node.js. It reads only the files you select and never runs a mod.
+1. [Download MOLI.html](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.html) and open the saved file in Chrome or Edge. The same file runs on Windows and macOS, including Intel and Apple Silicon Macs. Only the optional upgrade check needs internet access. The browser tool needs neither Java nor Node.js. It reads only the files you select and never runs a mod.
 2. The interface is in Simplified Chinese. Choose **试用示例** for a demo or **选择 mods 文件夹** to select the `mods` folder of one instance. Set the loader when a file has multiple declarations.
 3. Get the [portable ZIP](https://github.com/cangercat/MOLI/releases/latest/download/MOLI.zip) for the CLI, documentation and audit. [SHA-256 checksums](https://github.com/cangercat/MOLI/releases/latest/download/SHA256SUMS.txt) are available for each release.
 
 | Tab | What to do |
 | --- | --- |
 | 依赖检查 · Dependencies | Select a mod to see which dependants would lose a requirement, which libraries are still shared and which might be unused. Check optional dependencies, conflicts and version constraints separately. |
+| 升级检查 · Upgrade check | Check Modrinth for releases matching your target Minecraft version and loader. Export the results or enable six-hour rechecks. |
 | 整合包迁移 · Modpack upgrade | Compare the unmodified old pack, your old instance and the new pack using folders or snapshots. IDs and file hashes identify local additions and replacements. Keep a snapshot when you install a pack. Without an original baseline, MOLI cannot reconstruct your edits reliably. |
 | 键位迁移 · Key bindings | Load the old and destination `options.txt` files, deselect changes you want to skip and review conflicts. Download a new copy. Only modern mouse and keyboard entries present on both sides are merged. The other destination settings stay intact. Check legacy numeric key codes, changed IDs and per-mod settings by hand. |
+
+## Check a Minecraft upgrade
+
+Choose **升级检查** (Upgrade check) and select your `mods` folder, or reuse the files from the dependency view. Enter a target release such as `1.21.1`, choose Fabric, Forge or NeoForge, then click **联网检查** (Check online). Start with missing releases and unknown files. For identified projects, **查看版本** opens Modrinth. Choose **导出检查结果** to save the report as JSON.
+
+This optional check sends SHA-512 file fingerprints, target version, loader and release filters to Modrinth. A fingerprint can identify a mod. File contents, names and paths stay local. The other tools work offline. Missing records and network errors are inconclusive. Each result describes a published listing. Test dependencies and startup on a copy of your instance.
+
+The optional six-hour recheck watches the selected inventory while this tab stays open. It updates the page title and, where permitted, sends a browser notification once all listings exist. Leaving the upgrade view stops checks. Sleeping browsers can delay them. Reselect the folder after adding or removing files.
+
+Run `node moli.mjs upgrade "/path/to/instance" 1.21.1 fabric` to get a `moli-upgrade/1` JSON report. No JAR is installed, downloaded or replaced.
 
 ## Disable and restore
 
