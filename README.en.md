@@ -4,6 +4,12 @@
 
 **Mod Organizer & Loadout Inspector** helps Minecraft Java Edition players see what depends on a mod before disabling it, compare modpack upgrades and carry key bindings across instances.
 
+**42-second demo** · [English captions](docs/media/MOLI-en.srt)
+
+What happens to AutoSlabs and Forkcart if you disable Fabric API? See how to save a plan without changing the JARs. The upgrade preview at 0:26 replays Modrinth results from December 26, 2026.
+
+https://github.com/user-attachments/assets/0fee8981-386b-4f3a-84ab-73ebe13b52a0
+
 ![MOLI lists the mods affected when a dependency is selected](docs/dependencies.png)
 
 ## Start with a copy

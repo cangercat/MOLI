@@ -6,6 +6,12 @@
 
 “模”指模组，“理”指整理清单、理清依赖。MOLI 读作茉莉。
 
+**42 秒演示** · [中文字幕](docs/media/MOLI-zh.srt)
+
+停用 Fabric API，哪些模组会受影响？用三个真实模组看看如何预览并保存停用计划。0:26 起预览升级检查，画面回放的是 2026 年 12 月 26 日的 Modrinth 查询结果。
+
+https://github.com/user-attachments/assets/32155db6-16e6-4a37-954f-aef724a24551
+
 ![选择一个前置模组后查看哪些模组会受影响](docs/dependencies.png)
 
 ## 直接使用

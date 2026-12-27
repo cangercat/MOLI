@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:04,000
+If you disable Fabric API,
+which mods lose a dependency?
+
+2
+00:00:04,000 --> 00:00:09,000
+Open MOLI in your browser.
+Choose your instance’s mods folder.
+
+3
+00:00:09,000 --> 00:00:14,000
+MOLI reads mod metadata locally.
+Select Fabric API.
+
+4
+00:00:14,000 --> 00:00:17,000
+AutoSlabs and Forkcart both need it.
+
+5
+00:00:17,000 --> 00:00:20,000
+MOLI blocks the plan
+until you resolve that dependency.
+
+6
+00:00:20,000 --> 00:00:23,500
+Want to disable all three?
+Include the two affected mods.
+
+7
+00:00:23,500 --> 00:00:26,000
+Saving a plan leaves the JARs intact.
+
+8
+00:00:26,000 --> 00:00:29,000
+Moving to Minecraft 1.21.1?
+
+9
+00:00:29,000 --> 00:00:32,000
+Select Fabric and check Modrinth
+for official releases.
+
+10
+00:00:32,000 --> 00:00:35,500
+In this example, two mods
+have releases for 1.21.1.
+
+11
+00:00:35,500 --> 00:00:38,000
+No release found for AutoSlabs yet.
+
+12
+00:00:38,000 --> 00:00:42,000
+MOLI. Check dependencies
+before disabling a mod.
