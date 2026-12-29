@@ -6,6 +6,14 @@
 
 **New in v0.3.0** · Check a Prism instance against an incoming `.mrpack` and back up local settings that the update might replace or remove.
 
+## Install with an AI assistant
+
+The single HTML file needs neither Java nor Node.js. Choose `MOLI.zip` for the CLI.
+
+```text
+Download MOLI.html from https://github.com/cangercat/MOLI/releases/latest and verify it against SHA256SUMS.txt from that release, save it separately, test the built-in example in Chrome or Edge and tell me where it is without touching my Minecraft instances.
+```
+
 **42-second demo** · [English captions](docs/media/MOLI-en.srt)
 
 What happens to AutoSlabs and Forkcart if you disable Fabric API? See how to save a plan without changing the JARs. The upgrade check at 0:26 replays Modrinth results from December 26, 2026.

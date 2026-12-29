@@ -8,6 +8,14 @@
 
 **v0.3.0 新增配置保护**　更新整合包前，选好 Prism 实例和新版 `.mrpack`，检查哪些本地设置可能被覆盖或移除，再按需备份。
 
+## 让 AI 帮你安装
+
+单文件版不需要安装 Java 或 Node.js。需要命令行时改选 `MOLI.zip`。
+
+```text
+请从 https://github.com/cangercat/MOLI/releases/latest 下载 MOLI.html，用同版 SHA256SUMS.txt 校验后单独保存，在 Chrome 或 Edge 中打开并验证内置示例，告诉我文件位置，别动我的 Minecraft 实例。
+```
+
 **42 秒演示** · [中文字幕](docs/media/MOLI-zh.srt)
 
 停用 Fabric API，哪些模组会受影响？用三个真实模组看看如何预览并保存停用计划。0:26 起演示升级检查，画面回放的是 2026 年 12 月 26 日的 Modrinth 查询结果。
